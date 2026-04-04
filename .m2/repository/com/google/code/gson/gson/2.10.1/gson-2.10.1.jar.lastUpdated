@@ -1,0 +1,11 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Apr 03 12:06:39 KGT 2026
+@default-flyway-community-db-support-https\://maven.pkg.github.com/flyway/flyway-community-db-support/.lastUpdated=1775196240329
+@default-flyway-repo-https\://nexus.flywaydb.org/repository/flyway/.lastUpdated=1775196238620
+@default-maven-central-https\://repo1.maven.org/maven2/.lastUpdated=1775196234581
+@default-repo.gradle.org-https\://repo.gradle.org/gradle/libs-releases-local/.lastUpdated=1775196237873
+https\://maven.pkg.github.com/flyway/flyway-community-db-support/.error=Could not transfer artifact com.google.code.gson\:gson\:jar\:2.10.1 from/to flyway-community-db-support (https\://maven.pkg.github.com/flyway/flyway-community-db-support)\: Permission denied\: getsockopt
+https\://nexus.flywaydb.org/repository/flyway/.error=Could not transfer artifact com.google.code.gson\:gson\:jar\:2.10.1 from/to flyway-repo (https\://nexus.flywaydb.org/repository/flyway/)\: nexus.flywaydb.org
+https\://repo.gradle.org/gradle/libs-releases-local/.error=Could not transfer artifact com.google.code.gson\:gson\:jar\:2.10.1 from/to repo.gradle.org (https\://repo.gradle.org/gradle/libs-releases-local/)\: Permission denied\: getsockopt
+https\://repo.maven.apache.org/maven2/.lastUpdated=1775196399982
+https\://repo1.maven.org/maven2/.error=Could not transfer artifact com.google.code.gson\:gson\:jar\:2.10.1 from/to maven-central (https\://repo1.maven.org/maven2)\: Permission denied\: getsockopt

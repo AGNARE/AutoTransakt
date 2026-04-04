@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTransact | Отчёты</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="reports">
+<div class="workspace-view">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">AT</div>
+            <div>
+                <h2>AutoTransact</h2>
+                <p>Операционный кабинет</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link" href="/dashboard.html">Обзор</a>
+            <a class="nav-link" href="/registries.html">Реестры</a>
+            <a class="nav-link" href="/operations.html">Операции</a>
+            <a class="nav-link active" href="/reports.html">Отчёты</a>
+            <a class="nav-link" href="/reference.html">Справочники</a>
+        </nav>
+        <div class="security-note">
+            <strong>Отчётность</strong>
+            <p>Можно строить сводки и скачивать их в CSV и PDF.</p>
+        </div>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="topbar">
+            <div>
+                <p class="kicker">Рабочая панель</p>
+                <h1>Формирование отчётов</h1>
+                <p class="topbar-copy">Формируйте отчётные сводки по дням, неделям, месяцам и диапазонам дат.</p>
+            </div>
+            <div class="user-panel">
+                <div class="user-chip">
+                    <span id="sessionRole">ROLE</span>
+                    <strong id="sessionName">Пользователь</strong>
+                </div>
+                <button id="logoutBtn" class="ghost-btn">Выйти</button>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Параметры отчёта</h3>
+                        <p>Сначала сформируйте сводку, затем при необходимости скачайте результат.</p>
+                    </div>
+                </div>
+                <div class="report-grid">
+                    <select id="reportType">
+                        <option value="DAY">DAY</option>
+                        <option value="WEEK">WEEK</option>
+                        <option value="MONTH">MONTH</option>
+                        <option value="RANGE">RANGE</option>
+                    </select>
+                    <input type="date" id="reportDate">
+                    <input type="date" id="reportFrom">
+                    <input type="date" id="reportTo">
+                    <button id="buildReportBtn" class="primary-btn">Сформировать</button>
+                    <button id="downloadCsvBtn" class="ghost-btn">Скачать CSV</button>
+                    <button id="downloadPdfBtn" class="ghost-btn">Скачать PDF</button>
+                </div>
+                <div id="reportSummary" class="report-summary"></div>
+            </article>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

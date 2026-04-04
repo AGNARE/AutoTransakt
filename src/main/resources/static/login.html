@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTransact | Вход</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="login">
+<div class="app-shell">
+    <section class="auth-view">
+        <div class="auth-hero">
+            <p class="kicker">AutoTransact</p>
+            <h1>Вход в защищённую банковскую систему</h1>
+            <p class="auth-copy">
+                Внутренний доступ к операциям, реестрам, проводкам и отчётности.
+                Без корректного логина и пароля рабочие страницы системы недоступны.
+            </p>
+            <div class="auth-highlights">
+                <article>
+                    <strong>Закрытый доступ</strong>
+                    <span>Работа только после авторизации сотрудника</span>
+                </article>
+                <article>
+                    <strong>Роли пользователей</strong>
+                    <span>Администратор и бухгалтер видят разные разделы</span>
+                </article>
+                <article>
+                    <strong>Готовые тестовые данные</strong>
+                    <span>После входа можно сразу проверять сценарии</span>
+                </article>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-card-head">
+                <h2>Авторизация</h2>
+                <p>Введите учётные данные сотрудника.</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>
+                    <span>Логин</span>
+                    <input type="text" id="login" value="admin" autocomplete="username" required>
+                </label>
+                <label>
+                    <span>Пароль</span>
+                    <input type="password" id="password" value="admin123" autocomplete="current-password" required>
+                </label>
+                <button type="submit" class="primary-btn wide">Войти</button>
+            </form>
+
+            <div class="auth-help">
+                <div>
+                    <span>Администратор</span>
+                    <strong>admin / admin123</strong>
+                </div>
+                <div>
+                    <span>Бухгалтер</span>
+                    <strong>accountant / admin123</strong>
+                </div>
+                <div>
+                    <span>Доп. бухгалтер</span>
+                    <strong>accountant2 / admin123</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

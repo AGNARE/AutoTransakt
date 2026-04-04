@@ -1,0 +1,11 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Apr 03 12:06:39 KGT 2026
+@default-flyway-community-db-support-https\://maven.pkg.github.com/flyway/flyway-community-db-support/.lastUpdated=1775196240327
+@default-flyway-repo-https\://nexus.flywaydb.org/repository/flyway/.lastUpdated=1775196238618
+@default-maven-central-https\://repo1.maven.org/maven2/.lastUpdated=1775196234578
+@default-repo.gradle.org-https\://repo.gradle.org/gradle/libs-releases-local/.lastUpdated=1775196237871
+https\://maven.pkg.github.com/flyway/flyway-community-db-support/.error=Could not transfer artifact com.fasterxml.jackson.core\:jackson-core\:jar\:2.17.2 from/to flyway-community-db-support (https\://maven.pkg.github.com/flyway/flyway-community-db-support)\: Permission denied\: getsockopt
+https\://nexus.flywaydb.org/repository/flyway/.error=Could not transfer artifact com.fasterxml.jackson.core\:jackson-core\:jar\:2.17.2 from/to flyway-repo (https\://nexus.flywaydb.org/repository/flyway/)\: nexus.flywaydb.org
+https\://repo.gradle.org/gradle/libs-releases-local/.error=Could not transfer artifact com.fasterxml.jackson.core\:jackson-core\:jar\:2.17.2 from/to repo.gradle.org (https\://repo.gradle.org/gradle/libs-releases-local/)\: Permission denied\: getsockopt
+https\://repo.maven.apache.org/maven2/.lastUpdated=1775196399974
+https\://repo1.maven.org/maven2/.error=Could not transfer artifact com.fasterxml.jackson.core\:jackson-core\:jar\:2.17.2 from/to maven-central (https\://repo1.maven.org/maven2)\: Permission denied\: getsockopt

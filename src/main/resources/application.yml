@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: autotransact
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/autotransact}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:0000}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  task:
+    scheduling:
+      pool:
+        size: 4
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:AutoTransactAutoTransactAutoTransact1234567890}
+    jwt-expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  mpc:
+    mock-mode: ${MPC_MOCK_MODE:true}
+    base-url: ${MPC_BASE_URL:http://localhost:8090}
+  reporting:
+    timezone: ${APP_TIMEZONE:Asia/Bishkek}
+  scheduler:
+    registry-cron: ${REGISTRY_CRON:0 0 8 * * *}
+    daily-report-cron: ${DAILY_REPORT_CRON:0 30 8 * * *}
+    weekly-report-cron: ${WEEKLY_REPORT_CRON:0 0 9 * * MON}
+    monthly-report-cron: ${MONTHLY_REPORT_CRON:0 0 9 1 * *}
+
+logging:
+  level:
+    com.autotransact: INFO

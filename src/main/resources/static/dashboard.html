@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTransact | Обзор</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="dashboard">
+<div class="workspace-view">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">AT</div>
+            <div>
+                <h2>AutoTransact</h2>
+                <p>Операционный кабинет</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link active" href="/dashboard.html">Обзор</a>
+            <a class="nav-link" href="/registries.html">Реестры</a>
+            <a class="nav-link" href="/operations.html">Операции</a>
+            <a class="nav-link" href="/reports.html">Отчёты</a>
+            <a class="nav-link" href="/reference.html">Справочники</a>
+        </nav>
+        <div class="security-note">
+            <strong>Защищённый кабинет</strong>
+            <p>Переход по страницам доступен только после авторизации.</p>
+        </div>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="topbar">
+            <div>
+                <p class="kicker">Рабочая панель</p>
+                <h1>Обзор системы</h1>
+                <p class="topbar-copy">Ключевые показатели, последние реестры и быстрые переходы к рабочим операциям.</p>
+            </div>
+            <div class="user-panel">
+                <div class="user-chip">
+                    <span id="sessionRole">ROLE</span>
+                    <strong id="sessionName">Пользователь</strong>
+                </div>
+                <button id="logoutBtn" class="ghost-btn">Выйти</button>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>Транзакций сегодня</span>
+                    <strong id="todayTransactions">0</strong>
+                </article>
+                <article class="stat-card alert">
+                    <span>Ошибок обработки</span>
+                    <strong id="failedTransactions">0</strong>
+                </article>
+                <article class="stat-card accent">
+                    <span>Последний реестр</span>
+                    <strong id="lastRegistry">-</strong>
+                </article>
+            </div>
+
+            <div class="content-grid two-wide">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Сводка по валютам</h3>
+                            <p>Суммы по валютам из текущих данных системы.</p>
+                        </div>
+                        <button id="refreshDashboardBtn" class="ghost-btn">Обновить</button>
+                    </div>
+                    <div id="currencyCards" class="currency-grid"></div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Быстрый переход</h3>
+                            <p>Основные действия в один клик.</p>
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <a class="quick-action link-card" href="/registries.html">Перейти к импорту реестров</a>
+                        <a class="quick-action link-card" href="/operations.html">Открыть транзакции и проводки</a>
+                        <a class="quick-action link-card" href="/reports.html">Сформировать отчёт</a>
+                        <a class="quick-action link-card" href="/reference.html">Посмотреть справочники</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

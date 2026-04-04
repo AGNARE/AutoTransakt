@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTransact | Справочники</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="reference">
+<div class="workspace-view">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">AT</div>
+            <div>
+                <h2>AutoTransact</h2>
+                <p>Операционный кабинет</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link" href="/dashboard.html">Обзор</a>
+            <a class="nav-link" href="/registries.html">Реестры</a>
+            <a class="nav-link" href="/operations.html">Операции</a>
+            <a class="nav-link" href="/reports.html">Отчёты</a>
+            <a class="nav-link active" href="/reference.html">Справочники</a>
+        </nav>
+        <div class="security-note">
+            <strong>Права зависят от роли</strong>
+            <p>Часть данных доступна только администратору.</p>
+        </div>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="topbar">
+            <div>
+                <p class="kicker">Рабочая панель</p>
+                <h1>Справочники и аудит</h1>
+                <p class="topbar-copy">Просмотр устройств, банковских счетов и журнала действий в системе.</p>
+            </div>
+            <div class="user-panel">
+                <div class="user-chip">
+                    <span id="sessionRole">ROLE</span>
+                    <strong id="sessionName">Пользователь</strong>
+                </div>
+                <button id="logoutBtn" class="ghost-btn">Выйти</button>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <div class="content-grid">
+                <article class="panel" id="accountsPanel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Устройства</h3>
+                            <p>Список подключённых торговых точек.</p>
+                        </div>
+                        <button id="loadDevicesBtn" class="ghost-btn">Обновить</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>DeviceCode</th>
+                                <th>Merchant</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody id="devicesTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Банковские счета</h3>
+                            <p>Раздел виден администраторам.</p>
+                        </div>
+                        <button id="loadAccountsBtn" class="ghost-btn">Обновить</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Счёт</th>
+                                <th>Наименование</th>
+                                <th>Валюта</th>
+                                <th>Тип</th>
+                                <th>Активен</th>
+                            </tr>
+                            </thead>
+                            <tbody id="accountsTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel" id="auditPanel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Журнал аудита</h3>
+                        <p>Последние действия по системе. Доступно только администраторам.</p>
+                    </div>
+                    <button id="loadAuditBtn" class="ghost-btn">Обновить</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Тип</th>
+                            <th>Сущность</th>
+                            <th>Описание</th>
+                            <th>Результат</th>
+                        </tr>
+                        </thead>
+                        <tbody id="auditTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

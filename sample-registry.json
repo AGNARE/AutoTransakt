@@ -1,0 +1,30 @@
+{
+  "mpcRegistryId": "MPC-2026-04-02-DEMO",
+  "registryDate": "2026-04-02",
+  "transactions": [
+    {
+      "externalTransactionId": "TX-1001",
+      "deviceCode": "POS-001",
+      "operDateTime": "2026-04-02T10:15:00+06:00",
+      "curr": "KGS",
+      "amnt": 2500.00,
+      "cardNumber": "4405631234567890"
+    },
+    {
+      "externalTransactionId": "TX-1002",
+      "deviceCode": "POS-001",
+      "operDateTime": "2026-04-02T12:00:00+06:00",
+      "curr": "USD",
+      "amnt": 45.20,
+      "cardNumber": "4405639876543210"
+    },
+    {
+      "externalTransactionId": "TX-1003",
+      "deviceCode": "POS-002",
+      "operDateTime": "2026-04-02T13:30:00+06:00",
+      "curr": "KZT",
+      "amnt": 12000.00,
+      "cardNumber": "5169361234568888"
+    }
+  ]
+}
