@@ -43,6 +43,8 @@ public class RegistryService {
     private final CurrencyRateService currencyRateService;
     private final BankPostingClient bankPostingClient;
     private final AuditService auditService;
+    private final NotificationService notificationService;
+    private RegistryService self;
 
     public RegistryService(RegistryRepository registryRepository,
                            TransactionRepository transactionRepository,
@@ -52,7 +54,8 @@ public class RegistryService {
                            CardMaskingService cardMaskingService,
                            CurrencyRateService currencyRateService,
                            BankPostingClient bankPostingClient,
-                           AuditService auditService) {
+                           AuditService auditService,
+                           NotificationService notificationService) {
         this.registryRepository = registryRepository;
         this.transactionRepository = transactionRepository;
         this.postingRepository = postingRepository;
@@ -62,10 +65,28 @@ public class RegistryService {
         this.currencyRateService = currencyRateService;
         this.bankPostingClient = bankPostingClient;
         this.auditService = auditService;
+        this.notificationService = notificationService;
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setSelf(@org.springframework.context.annotation.Lazy RegistryService self) {
+        this.self = self;
+    }
+
+    public RegistryResponse importRegistry(RegistryImportRequest request) {
+        try {
+            Registry registry = self.saveInitialRegistry(request);
+            self.processPendingTransactions(registry.getId());
+            return toRegistryResponse(registryRepository.findById(registry.getId())
+                    .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Registry not found")));
+        } catch (Exception ex) {
+            notificationService.sendAlert("Registry Import Error", "Failed to import registry " + request.mpcRegistryId() + ": " + ex.getMessage());
+            throw ex;
+        }
     }
 
     @Transactional
-    public RegistryResponse importRegistry(RegistryImportRequest request) {
+    public Registry saveInitialRegistry(RegistryImportRequest request) {
         registryRepository.findByMpcRegistryId(request.mpcRegistryId()).ifPresent(existing -> {
             throw new AppException(HttpStatus.CONFLICT, "DUPLICATE_REGISTRY", "Registry already processed");
         });
@@ -97,16 +118,18 @@ public class RegistryService {
         transactionRepository.saveAll(storedTransactions);
         auditService.log("REGISTRY_RECEIVED", "Registry", registry.getId().toString(),
                 "Registry received " + registry.getMpcRegistryId(), AuditResult.SUCCESS);
-
-        processPendingTransactions(registry);
-        return toRegistryResponse(registryRepository.save(registry));
+        return registry;
     }
 
     @Transactional
-    protected void processPendingTransactions(Registry registry) {
+    public void processPendingTransactions(UUID registryId) {
+        Registry registry = registryRepository.findById(registryId)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Registry not found"));
+        
         List<TransactionRepository.AggregatedPostingView> groups =
                 transactionRepository.aggregatePendingByRegistry(registry.getId(), TransactionStatus.PENDING);
         List<Transaction> allTransactions = transactionRepository.findByRegistryId(registry.getId());
+        
         for (TransactionRepository.AggregatedPostingView group : groups) {
             List<Transaction> related = allTransactions.stream()
                     .filter(tx -> tx.getStatus() == TransactionStatus.PENDING)
@@ -115,12 +138,14 @@ public class RegistryService {
 
             var mapping = deviceBankAccountRepository.findActiveMapping(
                     group.getDeviceCode(),
-                    group.getCurrency().name(),
+                    group.getCurrency(),
                     registry.getRegistryDate()
             );
 
             if (mapping.isEmpty()) {
-                markFailed(related, "ACCOUNT_NOT_FOUND", "Account for device is not mapped");
+                String errorMsg = "Account for device " + group.getDeviceCode() + " is not mapped";
+                markFailed(related, "ACCOUNT_NOT_FOUND", errorMsg);
+                notificationService.sendAlert("Mapping Missing", errorMsg);
                 continue;
             }
 
@@ -146,12 +171,21 @@ public class RegistryService {
             if (hasRateError) {
                 auditService.log("ERROR", "Registry", registry.getId().toString(),
                         "Failed to calculate currency rate for part of registry", AuditResult.WARNING);
+                notificationService.sendAlert("Rate Error", "Currency rate error in registry " + registry.getMpcRegistryId());
                 continue;
             }
 
-            BankAccount debitAccount = bankAccountRepository
-                    .findByCurrencyAndAccountTypeAndActiveTrue(group.getCurrency(), "TRANSIT")
-                    .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "ACCOUNT_NOT_FOUND", "Transit account not found"));
+            var debitAccountOpt = bankAccountRepository
+                    .findByCurrencyAndAccountTypeAndActiveTrue(group.getCurrency(), "TRANSIT");
+
+            if (debitAccountOpt.isEmpty()) {
+                String errorMsg = "Transit account for " + group.getCurrency() + " not found";
+                markFailed(related, "ACCOUNT_NOT_FOUND", errorMsg);
+                notificationService.sendAlert("Transit Missing", errorMsg);
+                continue;
+            }
+
+            BankAccount debitAccount = debitAccountOpt.get();
 
             Posting posting = new Posting();
             posting.setId(UUID.randomUUID());
@@ -163,10 +197,20 @@ public class RegistryService {
             posting.setTotalAmount(group.getTotalAmount().setScale(2, RoundingMode.HALF_UP));
             posting.setTotalAmountKgs(totalAmountKgs.setScale(2, RoundingMode.HALF_UP));
             posting.setTxCount((int) group.getTxCount());
-            posting.setStatus(PostingStatus.SENT);
-            posting.setExternalReference(bankPostingClient.createPosting(posting));
+            posting.setStatus(PostingStatus.CREATED);
             posting.setCreatedAt(OffsetDateTime.now());
-            posting.setProcessedAt(OffsetDateTime.now());
+            postingRepository.save(posting);
+
+            // In a real system, this would be done outside of this transaction or handled by a background worker
+            try {
+                posting.setExternalReference(bankPostingClient.createPosting(posting));
+                posting.setStatus(PostingStatus.SENT);
+                posting.setProcessedAt(OffsetDateTime.now());
+            } catch (Exception ex) {
+                posting.setStatus(PostingStatus.FAILED);
+                auditService.log("ERROR", "Posting", posting.getId().toString(),
+                        "External posting failed: " + ex.getMessage(), AuditResult.FAILURE);
+            }
             postingRepository.save(posting);
 
             for (Transaction transaction : related) {
@@ -179,6 +223,7 @@ public class RegistryService {
 
         registry.setProcessedAt(OffsetDateTime.now());
         registry.setStatus(RegistryStatus.DONE);
+        registryRepository.save(registry);
     }
 
     private void markFailed(List<Transaction> transactions, String errorCode, String details) {

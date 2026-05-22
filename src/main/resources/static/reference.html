@@ -118,6 +118,27 @@
                     </table>
                 </div>
             </article>
+
+            <article class="panel" id="bindingPanel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Управление привязками устройств</h3>
+                        <p>Привязка устройства к банковскому счету (только для ADMIN).</p>
+                    </div>
+                </div>
+                <form id="bindingForm" class="report-grid">
+                    <input type="text" id="bindDeviceCode" placeholder="Код устройства (напр. POS-001)" required>
+                    <input type="text" id="bindAccountNumber" placeholder="Номер счета" required>
+                    <select id="bindCurrency" required>
+                        <option value="KGS">KGS</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="KZT">KZT</option>
+                    </select>
+                    <input type="date" id="bindValidFrom" required title="Дата начала">
+                    <button type="submit" class="primary-btn">Сохранить привязку</button>
+                </form>
+            </article>
         </section>
     </main>
 </div>

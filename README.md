@@ -24,7 +24,14 @@ AutoTransact is a Spring Boot service for automating acquiring transaction proce
 - Recalculate amounts to `KGS` using exchange rates
 - Build day, week, month, and custom-range reports
 - Export reports to `CSV` and `PDF`
-- JWT authentication with `ADMIN` and `ACCOUNTANT` roles
+- JWT authentication with `ADMIN`, `ACCOUNTANT`, and `VIEWER` roles
+- Refresh token mechanism
+- UI for device-to-account binding management
+- Automatic email alerts for system errors
+- Enhanced PDF reports with tables and branding
+- Loading spinner for better UX
+- Comprehensive unit tests for core logic
+- Improved error handling and transit account fallback
 - Audit log for important system events
 - Scheduled jobs for registry loading and report generation
 
@@ -75,6 +82,7 @@ com.autotransact.AutoTransactApplication
 
 - `admin / admin123`
 - `accountant / admin123`
+- `viewer / admin123`
 
 ## Configuration
 
@@ -93,6 +101,7 @@ Default database connection:
 ### Auth
 
 - `POST /api/v1/auth/login`
+- `POST /api/v1/auth/refresh`
 
 ### Registries
 
@@ -120,6 +129,7 @@ Default database connection:
 - `GET /api/v1/reference/devices`
 - `GET /api/v1/reference/accounts`
 - `GET /api/v1/audit`
+- `POST /api/v1/reference/device-bindings`
 
 ## Manual Registry Import Example
 

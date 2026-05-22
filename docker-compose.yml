@@ -5,13 +5,26 @@ services:
     image: postgres:15
     container_name: autotransact-postgres
     environment:
-      POSTGRES_DB: autotransact
-      POSTGRES_USER: autotransact
-      POSTGRES_PASSWORD: autotransact
+      POSTGRES_DB: auto_transact
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: AgnDataBase
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: autotransact-app
+    ports:
+      - "8181:8181"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/auto_transact
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=AgnDataBase
+      - JWT_SECRET=AutoTransactAutoTransactAutoTransact1234567890
+    depends_on:
+      - postgres
 
 volumes:
   postgres_data:

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTransact | Операции</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="operations">
+<div class="workspace-view">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">AT</div>
+            <div>
+                <h2>AutoTransact</h2>
+                <p>Операционный кабинет</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link" href="/dashboard.html">Обзор</a>
+            <a class="nav-link" href="/registries.html">Реестры</a>
+            <a class="nav-link active" href="/operations.html">Операции</a>
+            <a class="nav-link" href="/reports.html">Отчёты</a>
+            <a class="nav-link" href="/reference.html">Справочники</a>
+        </nav>
+        <div class="security-note">
+            <strong>Операционные данные</strong>
+            <p>Здесь доступны транзакции из реестров и сформированные проводки.</p>
+        </div>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="topbar">
+            <div>
+                <p class="kicker">Рабочая панель</p>
+                <h1>Транзакции и проводки</h1>
+                <p class="topbar-copy">Фильтрация операций и просмотр агрегированных проводок по устройствам и валютам.</p>
+            </div>
+            <div class="user-panel">
+                <div class="user-chip">
+                    <span id="sessionRole">ROLE</span>
+                    <strong id="sessionName">Пользователь</strong>
+                </div>
+                <button id="logoutBtn" class="ghost-btn">Выйти</button>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Транзакции</h3>
+                        <p>Поиск по устройству, валюте и статусу.</p>
+                    </div>
+                </div>
+                <div class="filter-grid">
+                    <input type="text" id="filterDeviceCode" placeholder="DeviceCode">
+                    <select id="filterCurrency">
+                        <option value="">Все валюты</option>
+                        <option value="KGS">KGS</option>
+                        <option value="KZT">KZT</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="">Все статусы</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                        <option value="FAILED">FAILED</option>
+                    </select>
+                    <button id="loadTransactionsBtn" class="primary-btn">Применить</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Устройство</th>
+                            <th>Дата операции</th>
+                            <th>Валюта</th>
+                            <th>Сумма</th>
+                            <th>KGS</th>
+                            <th>Карта</th>
+                            <th>Статус</th>
+                        </tr>
+                        </thead>
+                        <tbody id="transactionsTable"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Проводки</h3>
+                        <p>Недавние сформированные проводки по реестрам.</p>
+                    </div>
+                    <button id="loadPostingsBtn" class="ghost-btn">Обновить</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Устройство</th>
+                            <th>Валюта</th>
+                            <th>Сумма</th>
+                            <th>KGS</th>
+                            <th>Транзакций</th>
+                            <th>Статус</th>
+                            <th>Reference</th>
+                        </tr>
+                        </thead>
+                        <tbody id="postingsTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

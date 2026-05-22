@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTransact | Реестры</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="registries">
+<div class="workspace-view">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">AT</div>
+            <div>
+                <h2>AutoTransact</h2>
+                <p>Операционный кабинет</p>
+            </div>
+        </div>
+        <nav class="nav">
+            <a class="nav-link" href="/dashboard.html">Обзор</a>
+            <a class="nav-link active" href="/registries.html">Реестры</a>
+            <a class="nav-link" href="/operations.html">Операции</a>
+            <a class="nav-link" href="/reports.html">Отчёты</a>
+            <a class="nav-link" href="/reference.html">Справочники</a>
+        </nav>
+        <div class="security-note">
+            <strong>Роль доступа</strong>
+            <p>Импорт и получение реестров доступны сотрудникам с рабочими правами.</p>
+        </div>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="topbar">
+            <div>
+                <p class="kicker">Рабочая панель</p>
+                <h1>Управление реестрами</h1>
+                <p class="topbar-copy">Получение реестра по дате, ручной импорт JSON и просмотр последних загрузок.</p>
+            </div>
+            <div class="user-panel">
+                <div class="user-chip">
+                    <span id="sessionRole">ROLE</span>
+                    <strong id="sessionName">Пользователь</strong>
+                </div>
+                <button id="logoutBtn" class="ghost-btn">Выйти</button>
+            </div>
+        </header>
+
+        <section class="page-section">
+            <div class="content-grid restricted">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Получить реестр по дате</h3>
+                            <p>Загрузка по дате через backend-интеграцию.</p>
+                        </div>
+                    </div>
+                    <div class="form-row compact">
+                        <input type="date" id="fetchDate">
+                        <button id="fetchRegistryBtn" class="primary-btn">Получить и обработать</button>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Импорт JSON-реестра</h3>
+                            <p>Можно использовать готовый пример или вставить собственный JSON.</p>
+                        </div>
+                    </div>
+                    <textarea id="registryJson" rows="14"></textarea>
+                    <div class="form-row">
+                        <button id="loadSampleBtn" class="ghost-btn">Подставить пример</button>
+                        <button id="importRegistryBtn" class="primary-btn">Импортировать</button>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h3>Последние реестры</h3>
+                        <p>История обработанных файлов и текущих статусов.</p>
+                    </div>
+                    <button id="refreshRegistriesBtn" class="ghost-btn restricted">Обновить</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>MPC ID</th>
+                            <th>Дата</th>
+                            <th>Статус</th>
+                            <th>Записей</th>
+                            <th>Получен</th>
+                            <th>Обработан</th>
+                        </tr>
+                        </thead>
+                        <tbody id="registriesTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

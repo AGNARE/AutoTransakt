@@ -9,6 +9,7 @@ public class AppProperties {
     private final Mpc mpc = new Mpc();
     private final Reporting reporting = new Reporting();
     private final Scheduler scheduler = new Scheduler();
+    private final Notifications notifications = new Notifications();
 
     public Security getSecurity() {
         return security;
@@ -24,6 +25,10 @@ public class AppProperties {
 
     public Scheduler getScheduler() {
         return scheduler;
+    }
+
+    public Notifications getNotifications() {
+        return notifications;
     }
 
     public static class Security {
@@ -116,6 +121,27 @@ public class AppProperties {
 
         public void setMonthlyReportCron(String monthlyReportCron) {
             this.monthlyReportCron = monthlyReportCron;
+        }
+    }
+
+    public static class Notifications {
+        private String adminEmail = "admin@autotransact.com";
+        private boolean enabled = true;
+
+        public String getAdminEmail() {
+            return adminEmail;
+        }
+
+        public void setAdminEmail(String adminEmail) {
+            this.adminEmail = adminEmail;
+        }
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
         }
     }
 }

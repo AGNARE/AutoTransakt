@@ -1,5 +1,6 @@
 package com.autotransact.repository;
 
+import com.autotransact.domain.CurrencyCode;
 import com.autotransact.domain.DeviceBankAccount;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -19,7 +20,7 @@ public interface DeviceBankAccountRepository extends JpaRepository<DeviceBankAcc
         """)
     Optional<DeviceBankAccount> findActiveMapping(
             @Param("deviceCode") String deviceCode,
-            @Param("currency") String currency,
+            @Param("currency") CurrencyCode currency,
             @Param("date") LocalDate date
     );
 }

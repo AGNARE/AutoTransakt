@@ -34,4 +34,17 @@ public class AuthService {
         String token = jwtService.generateToken(user.getLogin(), user.getRole().name());
         return new LoginResponse(token, user.getRole().name(), user.getFullName());
     }
+
+    public LoginResponse refreshToken(String login, String role) {
+        var user = appUserRepository.findByLoginAndActiveTrue(login)
+                .orElseThrow(() -> new AppException(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", "Пользователь не найден или заблокирован"));
+        
+        // Ensure the role hasn't changed or is still valid
+        if (!user.getRole().name().equals(role)) {
+            throw new AppException(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", "Роль пользователя изменилась");
+        }
+
+        String newToken = jwtService.generateToken(user.getLogin(), user.getRole().name());
+        return new LoginResponse(newToken, user.getRole().name(), user.getFullName());
+    }
 }

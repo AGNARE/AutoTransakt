@@ -53,6 +53,9 @@ public class SecurityConfig {
                                 "/api/v1/auth/**",
                                 "/actuator/health"
                         ).permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/transactions/**", "/api/v1/postings/**", "/api/v1/registries/**", "/api/v1/reports/**", "/api/v1/dashboard/**", "/api/v1/reference/devices", "/api/v1/notifications").hasAnyRole("ADMIN", "ACCOUNTANT", "VIEWER")
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/registries/**", "/api/v1/notifications/test").hasAnyRole("ADMIN", "ACCOUNTANT")
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/reports/export/**").hasAnyRole("ADMIN", "ACCOUNTANT", "VIEWER")
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())

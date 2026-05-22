@@ -40,4 +40,12 @@ public class JwtService {
                 .parseSignedClaims(token)
                 .getPayload();
     }
+
+    public Claims parseWithoutExpirationCheck(String token) {
+        try {
+            return parse(token);
+        } catch (io.jsonwebtoken.ExpiredJwtException ex) {
+            return ex.getClaims();
+        }
+    }
 }

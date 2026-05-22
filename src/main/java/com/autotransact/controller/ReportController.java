@@ -8,6 +8,7 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,6 +25,7 @@ public class ReportController {
     }
 
     @GetMapping("/summary")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT','VIEWER')")
     public ReportSummaryResponse summary(@RequestParam ReportType type,
                                          @RequestParam(required = false) LocalDate date,
                                          @RequestParam(required = false) LocalDate from,
@@ -32,6 +34,7 @@ public class ReportController {
     }
 
     @GetMapping("/export/csv")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT','VIEWER')")
     public ResponseEntity<byte[]> exportCsv(@RequestParam ReportType type,
                                             @RequestParam(required = false) LocalDate date,
                                             @RequestParam(required = false) LocalDate from,
@@ -45,6 +48,7 @@ public class ReportController {
     }
 
     @GetMapping("/export/pdf")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT','VIEWER')")
     public ResponseEntity<byte[]> exportPdf(@RequestParam ReportType type,
                                             @RequestParam(required = false) LocalDate date,
                                             @RequestParam(required = false) LocalDate from,

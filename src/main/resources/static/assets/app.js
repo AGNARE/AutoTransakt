@@ -40,7 +40,9 @@ const els = {
     accountsTable: document.getElementById("accountsTable"),
     auditTable: document.getElementById("auditTable"),
     accountsPanel: document.getElementById("accountsPanel"),
-    auditPanel: document.getElementById("auditPanel")
+    auditPanel: document.getElementById("auditPanel"),
+    bindingPanel: document.getElementById("bindingPanel"),
+    bindingForm: document.getElementById("bindingForm")
 };
 
 function showToast(message, isError = false) {
@@ -85,6 +87,14 @@ function renderUser() {
     if (els.auditPanel) {
         els.auditPanel.classList.toggle("hidden", state.role !== "ADMIN");
     }
+    if (els.bindingPanel) {
+        els.bindingPanel.classList.toggle("hidden", state.role !== "ADMIN");
+    }
+
+    const isViewer = state.role === "VIEWER";
+    document.querySelectorAll(".restricted").forEach(el => {
+        el.classList.toggle("hidden", isViewer);
+    });
 }
 
 function redirectToLogin() {
@@ -128,35 +138,74 @@ function renderEmptyState(target, colSpan, message) {
     target.innerHTML = `<tr><td colspan="${colSpan}">${message}</td></tr>`;
 }
 
+function showSpinner() {
+    let div = document.getElementById('global-spinner');
+    if (!div) {
+        div = document.createElement('div');
+        div.id = 'global-spinner';
+        div.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; display:flex; justify-content:center; align-items:center; color:white; font-size:24px; font-family:sans-serif;';
+        div.innerHTML = 'Загрузка...';
+        document.body.appendChild(div);
+    }
+    div.style.display = 'flex';
+}
+
+function hideSpinner() {
+    const div = document.getElementById('global-spinner');
+    if (div) div.style.display = 'none';
+}
+
 async function api(path, options = {}) {
-    const headers = { ...(options.headers || {}) };
-    if (state.token) {
-        headers.Authorization = `Bearer ${state.token}`;
-    }
-    const response = await fetch(path, { ...options, headers });
-
-    if (response.status === 401 || response.status === 403) {
-        clearSession();
-        redirectToLogin();
-        throw new Error("Доступ запрещён. Выполните вход заново.");
-    }
-
-    if (!response.ok) {
-        let message = `HTTP ${response.status}`;
-        try {
-            const body = await response.json();
-            message = body.error || body.message || message;
-        } catch (_) {
-            // ignore
+    showSpinner();
+    try {
+        const headers = { ...(options.headers || {}) };
+        if (state.token) {
+            headers.Authorization = `Bearer ${state.token}`;
         }
-        throw new Error(message);
-    }
+        let response = await fetch(path, { ...options, headers });
 
-    const contentType = response.headers.get("content-type") || "";
-    if (contentType.includes("application/json")) {
-        return response.json();
+        if (response.status === 401 && !path.includes("/auth/refresh") && state.token) {
+            try {
+                const refreshResponse = await fetch("/api/v1/auth/refresh", { 
+                    method: "POST", 
+                    headers: { "Authorization": `Bearer ${state.token}` } 
+                });
+                if (refreshResponse.ok) {
+                    const refreshResult = await refreshResponse.json();
+                    setSession(refreshResult.token, refreshResult.role, state.fullName);
+                    headers.Authorization = `Bearer ${state.token}`;
+                    response = await fetch(path, { ...options, headers });
+                }
+            } catch (e) {
+                // ignore and let it fail with 401 below
+            }
+        }
+
+        if (response.status === 401 || response.status === 403) {
+            clearSession();
+            redirectToLogin();
+            throw new Error("Доступ запрещён. Выполните вход заново.");
+        }
+
+        if (!response.ok) {
+            let message = `HTTP ${response.status}`;
+            try {
+                const body = await response.json();
+                message = body.error || body.message || message;
+            } catch (_) {
+                // ignore
+            }
+            throw new Error(message);
+        }
+
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+            return response.json();
+        }
+        return response.blob();
+    } finally {
+        hideSpinner();
     }
-    return response.blob();
 }
 
 async function login(event) {
@@ -560,6 +609,26 @@ function bindPageEvents() {
         document.getElementById("loadAuditBtn")?.addEventListener("click", async () => {
             try {
                 await loadAudit();
+            } catch (error) {
+                showToast(error.message, true);
+            }
+        });
+        els.bindingForm?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                const payload = {
+                    deviceCode: document.getElementById("bindDeviceCode").value.trim(),
+                    bankAccountNumber: document.getElementById("bindAccountNumber").value.trim(),
+                    currency: document.getElementById("bindCurrency").value,
+                    validFrom: document.getElementById("bindValidFrom").value
+                };
+                await api("/api/v1/reference/device-bindings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                showToast("Привязка сохранена");
+                els.bindingForm.reset();
             } catch (error) {
                 showToast(error.message, true);
             }

@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
@@ -15,23 +16,32 @@ import org.springframework.stereotype.Component;
 public class MpcRegistryClient {
 
     public RegistryImportRequest fetchRegistry(LocalDate registryDate) {
-        return new RegistryImportRequest(
-                "MPC-" + registryDate + "-" + UUID.randomUUID().toString().substring(0, 8),
-                registryDate,
-                List.of(
-                        new RegistryTransactionItem("TX-1001", "POS-001",
-                                registryDate.atTime(10, 15).atOffset(ZoneOffset.ofHours(6)),
-                                CurrencyCode.KGS, new BigDecimal("2500.00"), "4405631234567890"),
-                        new RegistryTransactionItem("TX-1002", "POS-001",
-                                registryDate.atTime(12, 0).atOffset(ZoneOffset.ofHours(6)),
-                                CurrencyCode.USD, new BigDecimal("45.20"), "4405639876543210"),
-                        new RegistryTransactionItem("TX-1003", "POS-002",
-                                registryDate.atTime(13, 30).atOffset(ZoneOffset.ofHours(6)),
-                                CurrencyCode.KZT, new BigDecimal("12000.00"), "5169361234568888"),
-                        new RegistryTransactionItem("TX-1004", "POS-002",
-                                registryDate.atTime(15, 40).atOffset(ZoneOffset.ofHours(6)),
-                                CurrencyCode.EUR, new BigDecimal("85.50"), "5169361234561111")
-                )
-        );
+        return fetchRegistry(registryDate, 0, 1500);
+    }
+
+    public RegistryImportRequest fetchRegistry(LocalDate registryDate, int page, int size) {
+        String registryId = "MPC-" + registryDate + "-" + UUID.randomUUID().toString().substring(0, 8);
+        List<RegistryTransactionItem> allTransactions = new ArrayList<>();
+        
+        // Генерируем 1500 записей для имитации большого реестра
+        for (int i = 1; i <= 1500; i++) {
+            String deviceCode = (i % 2 == 0) ? "POS-001" : "POS-002";
+            CurrencyCode curr = CurrencyCode.values()[i % CurrencyCode.values().length];
+            BigDecimal amount = new BigDecimal(100 + (i * 7) % 5000).setScale(2);
+            allTransactions.add(new RegistryTransactionItem(
+                    "TX-" + i,
+                    deviceCode,
+                    registryDate.atTime(10, 0).plusMinutes(i).atOffset(ZoneOffset.ofHours(6)),
+                    curr,
+                    amount,
+                    "440563" + String.format("%010d", i)
+            ));
+        }
+
+        int fromIndex = Math.min(page * size, allTransactions.size());
+        int toIndex = Math.min(fromIndex + size, allTransactions.size());
+        List<RegistryTransactionItem> pagedTransactions = allTransactions.subList(fromIndex, toIndex);
+
+        return new RegistryImportRequest(registryId, registryDate, pagedTransactions);
     }
 }

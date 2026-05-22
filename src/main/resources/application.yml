@@ -14,6 +14,8 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+    repair-on-migrate: true
+    validate-on-migrate: false
   jackson:
     serialization:
       write-dates-as-timestamps: false
@@ -21,6 +23,15 @@ spring:
     scheduling:
       pool:
         size: 4
+  mail:
+    host: localhost
+    port: 25
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
 
 server:
   port: ${SERVER_PORT:8181}
@@ -45,6 +56,9 @@ app:
     daily-report-cron: ${DAILY_REPORT_CRON:0 30 8 * * *}
     weekly-report-cron: ${WEEKLY_REPORT_CRON:0 0 9 * * MON}
     monthly-report-cron: ${MONTHLY_REPORT_CRON:0 0 9 1 * *}
+  notifications:
+    admin-email: ${ADMIN_EMAIL:admin@autotransact.com}
+    enabled: ${NOTIFICATIONS_ENABLED:true}
 
 logging:
   level:

@@ -43,11 +43,13 @@ public class RegistryController {
     }
 
     @GetMapping("/registries")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT','VIEWER')")
     public List<RegistryResponse> registries() {
         return registryService.getRecentRegistries();
     }
 
     @GetMapping("/transactions")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT','VIEWER')")
     public List<TransactionResponse> transactions(@RequestParam(required = false) String deviceCode,
                                                   @RequestParam(required = false) String status,
                                                   @RequestParam(required = false) String currency,
@@ -57,6 +59,7 @@ public class RegistryController {
     }
 
     @GetMapping("/postings")
+    @PreAuthorize("hasAnyRole('ADMIN','ACCOUNTANT','VIEWER')")
     public List<PostingDto> postings() {
         return registryService.getRecentPostings();
     }

@@ -8,4 +8,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface BankAccountRepository extends JpaRepository<BankAccount, UUID> {
     Optional<BankAccount> findByCurrencyAndAccountTypeAndActiveTrue(CurrencyCode currency, String accountType);
+    Optional<BankAccount> findByAccountNumber(String accountNumber);
 }

@@ -1,0 +1,97 @@
+{
+  "groups": [
+    {
+      "name": "app",
+      "type": "com.autotransact.config.AppProperties",
+      "sourceType": "com.autotransact.config.AppProperties"
+    },
+    {
+      "name": "app.mpc",
+      "type": "com.autotransact.config.AppProperties$Mpc",
+      "sourceType": "com.autotransact.config.AppProperties",
+      "sourceMethod": "getMpc()"
+    },
+    {
+      "name": "app.notifications",
+      "type": "com.autotransact.config.AppProperties$Notifications",
+      "sourceType": "com.autotransact.config.AppProperties",
+      "sourceMethod": "getNotifications()"
+    },
+    {
+      "name": "app.reporting",
+      "type": "com.autotransact.config.AppProperties$Reporting",
+      "sourceType": "com.autotransact.config.AppProperties",
+      "sourceMethod": "getReporting()"
+    },
+    {
+      "name": "app.scheduler",
+      "type": "com.autotransact.config.AppProperties$Scheduler",
+      "sourceType": "com.autotransact.config.AppProperties",
+      "sourceMethod": "getScheduler()"
+    },
+    {
+      "name": "app.security",
+      "type": "com.autotransact.config.AppProperties$Security",
+      "sourceType": "com.autotransact.config.AppProperties",
+      "sourceMethod": "getSecurity()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "app.mpc.base-url",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Mpc"
+    },
+    {
+      "name": "app.mpc.mock-mode",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.autotransact.config.AppProperties$Mpc"
+    },
+    {
+      "name": "app.notifications.admin-email",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Notifications"
+    },
+    {
+      "name": "app.notifications.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.autotransact.config.AppProperties$Notifications"
+    },
+    {
+      "name": "app.reporting.timezone",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Reporting"
+    },
+    {
+      "name": "app.scheduler.daily-report-cron",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Scheduler"
+    },
+    {
+      "name": "app.scheduler.monthly-report-cron",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Scheduler"
+    },
+    {
+      "name": "app.scheduler.registry-cron",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Scheduler"
+    },
+    {
+      "name": "app.scheduler.weekly-report-cron",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Scheduler"
+    },
+    {
+      "name": "app.security.jwt-expiration-minutes",
+      "type": "java.lang.Long",
+      "sourceType": "com.autotransact.config.AppProperties$Security"
+    },
+    {
+      "name": "app.security.jwt-secret",
+      "type": "java.lang.String",
+      "sourceType": "com.autotransact.config.AppProperties$Security"
+    }
+  ],
+  "hints": []
+}

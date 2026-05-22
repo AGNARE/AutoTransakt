@@ -1,7 +1,8 @@
 INSERT INTO app_user (login, password_hash, full_name, role)
 VALUES
     ('admin', '{noop}admin123', 'System Administrator', 'ADMIN'),
-    ('accountant', '{noop}admin123', 'Lead Accountant', 'ACCOUNTANT');
+    ('accountant', '{noop}admin123', 'Lead Accountant', 'ACCOUNTANT'),
+    ('viewer', '{noop}admin123', 'Viewer User', 'VIEWER');
 
 INSERT INTO devices (device_code, merchant_name, location, status)
 VALUES

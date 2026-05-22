@@ -10,9 +10,11 @@ import org.springframework.stereotype.Service;
 public class AuditService {
 
     private final AuditLogRepository auditLogRepository;
+    private final NotificationService notificationService;
 
-    public AuditService(AuditLogRepository auditLogRepository) {
+    public AuditService(AuditLogRepository auditLogRepository, NotificationService notificationService) {
         this.auditLogRepository = auditLogRepository;
+        this.notificationService = notificationService;
     }
 
     public void log(String eventType, String entityType, String entityId, String description, AuditResult result) {
@@ -24,5 +26,9 @@ public class AuditService {
         log.setDescription(description);
         log.setResult(result);
         auditLogRepository.save(log);
+
+        if ("ERROR".equals(eventType) || result == AuditResult.FAILURE) {
+            notificationService.sendAlert(eventType, description);
+        }
     }
 }
