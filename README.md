@@ -1,4 +1,8 @@
-# AutoTransact
+# AutoTransact — Transaction Processing & Reporting API
+
+**Project status:** educational backend prototype built with AI assistance; not a production banking integration.
+
+**Engineering focus:** REST API design, relational data modeling, idempotent registry imports, transaction aggregation, scheduled processing, role-based access and report generation.
 
 AutoTransact is a Spring Boot service for automating acquiring transaction processing based on the provided technical specification.
 
